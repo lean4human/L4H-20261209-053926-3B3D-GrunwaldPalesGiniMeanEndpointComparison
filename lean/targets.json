@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-053926-3B3D-GrunwaldPalesGiniMeanEndpointComparison",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 3$ be an integer and let $I=(a,b)$ with $0<a<b<\\infty$. Put $u=(a,\\ldots,a,b)$ and $v=(a,b,\\ldots,b)$, each with $n$ entries. Does the following equivalence hold for every $r,s,p,q\\in\\mathbb{R}$ and every such $n$ and $I$?\n\n$$\n\\Bigl[\\forall x\\in I^n,\\ G_{r,s}^{[n]}(x)\\le G_{p,q}^{[n]}(x)\\Bigr]\n\\quad\\Longleftrightarrow\\quad\n\\begin{cases}\nr+s\\le p+q,\\\\\nG_{r,s}^{[n]}(u)\\le G_{p,q}^{[n]}(u),\\\\\nG_{r,s}^{[n]}(v)\\le G_{p,q}^{[n]}(v).\n\\end{cases}\n$$",
+          "title": "Grünwald–Páles Conjecture 1 on comparing Gini means on bounded positive intervals",
+          "value": "The proposed criterion would determine comparison on every tuple by a parameter-sum inequality and two evaluations at endpoint tuples. It extends the form of the exact two-variable criterion in Theorem 2, which uses a single endpoint tuple."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 3$ 为整数，$I=(a,b)$，且 $0<a<b<\\infty$。令 $u=(a,\\ldots,a,b)$、$v=(a,b,\\ldots,b)$，两者各有 $n$ 个分量。对每组 $r,s,p,q\\in\\mathbb{R}$ 及每个这样的 $n$ 和 $I$，下列等价关系是否成立？\n\n$$\n\\Bigl[\\forall x\\in I^n,\\ G_{r,s}^{[n]}(x)\\le G_{p,q}^{[n]}(x)\\Bigr]\n\\quad\\Longleftrightarrow\\quad\n\\begin{cases}\nr+s\\le p+q,\\\\\nG_{r,s}^{[n]}(u)\\le G_{p,q}^{[n]}(u),\\\\\nG_{r,s}^{[n]}(v)\\le G_{p,q}^{[n]}(v).\n\\end{cases}\n$$",
+          "title": "Grünwald 与 Páles 关于有界正区间上基尼均值比较的猜想 1",
+          "value": "这项猜想试图用一个参数和不等式与两项端点元组检验，判定两个基尼均值在所有元组上的大小关系。定理 2 给出的二元判据只需检验一个端点元组。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Richárd Grünwald",
+          "Zsolt Páles"
+        ],
+        "locator": "arXiv:2408.07658v1, §4, Conjecture 1, p. 10. The definition and open-interval convention are in §1, p. 1.",
+        "path": "README.md",
+        "prior_credit": "Grünwald and Páles posed the equivalence in the 2024 preprint. The TrureTuring project formalized a counterexample to sufficiency with three variables and distinct parameters on [1,3]. Continuity extends an inequality on (1,3) to [1,3], so the same counterexample refutes the conjectured equivalence for the paper's open interval convention.",
+        "revision": "563470f00e143785c11f23afc4887d79d4b34a63",
+        "sha256": "6fe8109537accb03a07f2f661cf9a30c05bd3d97f09c6ae1398a5caf3abc7915"
+      },
+      "state": "preparing",
+      "target_digest": "16a86357ca47b293bafa2ff93ea54952e640f52d1865c963b5409e72accc0085"
+    }
+  }
 }
