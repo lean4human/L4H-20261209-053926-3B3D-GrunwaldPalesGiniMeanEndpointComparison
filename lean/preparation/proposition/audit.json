@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest allowed dimension is three. Zero lower bounds and unbounded upper intervals belong to the distinct question on p. 10.",
+      "clause": "dimension-interval-parameters",
+      "conclusion": "The equivalence is required at every permitted dimension, interval and pair of real parameter pairs.",
+      "definitions": "Under the convention on p. 1, a bounded nonempty open interval has the form (a,b) with a its infimum and b its supremum.",
+      "dependencies": "Use the interval convention of §1 and the finite positive endpoints specified in §4, Conjecture 1.",
+      "hypotheses": "The two proofs 0 < a and a < b give exactly the positive lower bound and strict endpoint order in Conjecture 1. Real b is finite.",
+      "nonvacuity": "For instance n = 3, a = 1 and b = 3 satisfy the assumptions, and the constant tuple at 2 belongs to the open product.",
+      "quantifiers": "The universal binders range over all natural dimensions from three up, both real bounds and four arbitrary real parameters.",
+      "scope_and_credit": "Richárd Grünwald and Zsolt Páles formulate this bounded-interval conjecture on p. 10 of arXiv:2408.07658v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative exponents and either ordering of distinct parameters are allowed since coordinates and the power-sum quotient are positive.",
+      "clause": "mean-off-diagonal",
+      "conclusion": "The same off-diagonal formula applies independently to the left mean G(r,s) and the right mean G(p,q).",
+      "definitions": "The quotient of the two power sums is raised to the real power 1/(r−s), as on p. 1.",
+      "dependencies": "Mathlib supplies the usual real power on positive bases and the finite sums in the formula of §1.",
+      "hypotheses": "In the unequal-parameter branch r−s is nonzero and every term of the denominator is positive.",
+      "nonvacuity": "The same formula is defined at both endpoint tuples because a > 0 and b > a.",
+      "quantifiers": "For either real parameter pair and every positive n-tuple, Fin n indexes the full set of n coordinates.",
+      "scope_and_credit": "The mean was introduced by C. Gini as credited on p. 1. Grünwald and Páles use this formula in their comparison conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r=s=0 the weights are one, giving the geometric mean. At a constant positive tuple the branch returns its constant coordinate.",
+      "clause": "mean-diagonal",
+      "conclusion": "The target computes the diagonal mean for open tuples and for the two endpoint tests whenever the corresponding parameters coincide.",
+      "definitions": "Real.exp of the weighted arithmetic mean of the natural logarithms matches the r=s expression in §1.",
+      "dependencies": "Real.log and Real.exp implement the natural logarithm and exponential from the §1 definition.",
+      "hypotheses": "Positive coordinates give well-defined logarithms and strictly positive power weights. There is at least one coordinate.",
+      "nonvacuity": "Both diagonal and mixed diagonal/off-diagonal cases occur among the four unrestricted real parameter binders.",
+      "quantifiers": "Each pair has its own equality branch, so the parameter binders include either or both diagonal pairs.",
+      "scope_and_credit": "This branch preserves the full parameter range of Grünwald and Páles’ conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=3 the tuples are (a,a,b) and (a,b,b). The endpoint evaluations are defined on the positive orthant.",
+      "clause": "endpoint-tuples",
+      "conclusion": "The resulting ordered tuples are exactly (a,…,a,b) and (a,b,…,b) as listed in Conjecture 1.",
+      "definitions": "In Fin n, i+1=n selects exactly the last index and i=0 selects exactly the first. Their respective exceptional values are b and a.",
+      "dependencies": "Fin n provides the zero-based indexing that corresponds to the n entries used in §4.",
+      "hypotheses": "The assumptions n≥3 and 0<a<b make both distinguished positions available and both tuples positive.",
+      "nonvacuity": "Each tuple has one coordinate of its exceptional endpoint and n−1 copies of the other endpoint.",
+      "quantifiers": "Both tuples are defined for the same n and endpoints that occur in the universal comparison.",
+      "scope_and_credit": "Both tuples are the ones listed by Grünwald and Páles on p. 10 of the fixed preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each endpoint lies outside the open interval. The left predicate concerns interior tuples and continuity determines the corresponding boundary inequalities.",
+      "clause": "gamma-membership",
+      "conclusion": "The resulting predicate is membership of ((r,s),(p,q)) in Γₙ(I) under §2 and inequality (1).",
+      "definitions": "Set.Ioo supplies precisely a < xᵢ < b. The comparison uses the same tuple on the two means.",
+      "dependencies": "Use §2 for Γₙ(I), §1 for the mean, and §1 Theorem 1(4) for continuity on positive tuples.",
+      "hypotheses": "Membership in (a,b) implies strictly positive coordinates using a > 0.",
+      "nonvacuity": "Every mathematical tuple in Iⁿ corresponds to one of the functions, including the constant tuple at (a+b)/2.",
+      "quantifiers": "The left side ranges over every function from Fin n to the reals, with membership imposed at every coordinate.",
+      "scope_and_credit": "This is the comparison predicate whose characterization is proposed in §4, Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality in the sum bound or either mean comparison is allowed. Positivity makes the endpoint tests valid outside the open domain.",
+      "clause": "equivalence-and-tests",
+      "conclusion": "Lean Iff asserts both implications. The comparison keeps G(r,s) on the left in all three occurrences.",
+      "definitions": "For a fixed n and I, equality of the sets of parameter pairs is equivalent to a pointwise iff of their membership predicates.",
+      "dependencies": "Combining Theorems 4 and 2 gives the sum bound from universal comparison. By continuity from Theorem 1(4), both endpoint tests also follow.",
+      "hypotheses": "The right side conjoins the stated sum bound and the two non-strict comparisons at the positive endpoint tuples.",
+      "nonvacuity": "Identical parameter pairs satisfy all three tests and the universal comparison by reflexivity.",
+      "quantifiers": "All three tests use the same n, endpoints and parameter pairs as the left-hand Γₙ(I) predicate.",
+      "scope_and_credit": "The full equivalence is attributed to the authors as a conjecture. The fixed TrureTuring result refutes the reverse implication by a later counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6ed05ffce182308cc7b58eba0d869536d1a930da8b5c0454411afe31e8f6460",
+  "repository": "lean4human/L4H-20261209-053926-3B3D-GrunwaldPalesGiniMeanEndpointComparison",
+  "reviewer_operation": "site-review-iQuqeoa4MHJtlWu3Qo9n7bNN3Nuwv0spGGqIwrMMaSY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 of the fixed preprint specifies open intervals and gives both formulas for the mean. Section 2 defines Γₙ(I) by inequality (1) for every tuple. Conjecture 1 on p. 10 identifies that set with the pairs satisfying all three displayed tests. The frozen text and Lean preserve the dimension n≥3, the precise strictly positive finite bounds, the unrestricted real parameters, and the directions of both the comparisons and the iff. Each endpoint tuple is positive, so its mean is defined under §1. Theorem 2 treats n=2 and Theorems 6–7 use normalized tuples, leaving the specific endpoint sufficiency proposed here as a conjecture in this preprint. Its separately numbered Conjecture 2 imposes zero quotient infimum and tests a stationary equation, a distinct statement. The later TrureTuring counterexample refutes the sufficiency implication after extension by continuity from open to closed positive tuples. The original authors receive credit for the conjecture and TrureTuring receives credit for the formalized counterexample.",
+  "source_digest": "6fe8109537accb03a07f2f661cf9a30c05bd3d97f09c6ae1398a5caf3abc7915",
+  "target_id": "proposition"
+}

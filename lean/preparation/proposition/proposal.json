@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 3$ be an integer and let $I=(a,b)$ with $0<a<b<\\infty$.",
+      "id": "dimension-interval-parameters",
+      "lean_fragment": "∀ (n : ℕ) (_ : 3 ≤ n) (a b : ℝ) (_ : 0 < a) (_ : a < b) (r s p q : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left(\\dfrac{\\sum_{i=1}^n x_i^r}{\\sum_{i=1}^n x_i^s}\\right)^{1/(r-s)} & r\\ne s,",
+      "id": "mean-off-diagonal",
+      "lean_fragment": "else\n    ((∑ i, x i ^ r) / (∑ i, x i ^ s)) ^ (1 / (r - s))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\exp\\!\\left(\\dfrac{\\sum_{i=1}^n x_i^r\\log x_i}{\\sum_{i=1}^n x_i^r}\\right) & r=s.",
+      "id": "mean-diagonal",
+      "lean_fragment": "if r = s then\n    Real.exp ((∑ i, x i ^ r * Real.log (x i)) / (∑ i, x i ^ r))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $u=(a,\\ldots,a,b)$ and $v=(a,b,\\ldots,b)$, each with $n$ entries.",
+      "id": "endpoint-tuples",
+      "lean_fragment": "def boundedGiniOneUpper (n : ℕ) (a b : ℝ) : Fin n → ℝ :=\n  fun i => if (i : ℕ) + 1 = n then b else a\n\ndef boundedGiniOneLower (n : ℕ) (a b : ℝ) : Fin n → ℝ :=\n  fun i => if (i : ℕ) = 0 then a else b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Bigl[\\forall x\\in I^n,\\ G_{r,s}^{[n]}(x)\\le G_{p,q}^{[n]}(x)\\Bigr]",
+      "id": "gamma-membership",
+      "lean_fragment": "(∀ x : Fin n → ℝ, (∀ i, x i ∈ Set.Ioo a b) →\n      boundedGiniMean r s x ≤ boundedGiniMean p q x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\quad\\Longleftrightarrow\\quad\n\\begin{cases}\nr+s\\le p+q,\\\\\nG_{r,s}^{[n]}(u)\\le G_{p,q}^{[n]}(u),\\\\\nG_{r,s}^{[n]}(v)\\le G_{p,q}^{[n]}(v).\n\\end{cases}",
+      "id": "equivalence-and-tests",
+      "lean_fragment": "↔\n    (r + s ≤ p + q ∧\n      boundedGiniMean r s (boundedGiniOneUpper n a b) ≤\n        boundedGiniMean p q (boundedGiniOneUpper n a b) ∧\n      boundedGiniMean r s (boundedGiniOneLower n a b) ≤\n        boundedGiniMean p q (boundedGiniOneLower n a b))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-563470f00e143785c11f23afc4887d79d4b34a63",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the full equivalence for every dimension at least three and models both branches of the real-parameter Gini mean.",
+      "credit": "Richárd Grünwald and Zsolt Páles posed Conjecture 1 in arXiv:2408.07658v1 (2024). The later TrureTuring result gives a three-variable counterexample for distinct parameters on [1,3]. Continuity of the means on positive tuples transfers the refutation to the open interval of the paper.",
+      "motivation": "Conjecture 1 proposes to decide comparison on a bounded positive interval using a parameter-sum inequality and two fixed tuples. For two variables the bounded case of Theorem 2 uses one endpoint tuple.",
+      "statement": "Let $n\\ge 3$ be an integer and let $I=(a,b)$ with $0<a<b<\\infty$. Put $u=(a,\\ldots,a,b)$ and $v=(a,b,\\ldots,b)$, each with $n$ entries. Does the following equivalence hold for every $r,s,p,q\\in\\mathbb{R}$ and every such $n$ and $I$?\n\n$$\n\\Bigl[\\forall x\\in I^n,\\ G_{r,s}^{[n]}(x)\\le G_{p,q}^{[n]}(x)\\Bigr]\n\\quad\\Longleftrightarrow\\quad\n\\begin{cases}\nr+s\\le p+q,\\\\\nG_{r,s}^{[n]}(u)\\le G_{p,q}^{[n]}(u),\\\\\nG_{r,s}^{[n]}(v)\\le G_{p,q}^{[n]}(v).\n\\end{cases}\n$$",
+      "title": "Grünwald–Páles Conjecture 1 on comparing Gini means on bounded positive intervals"
+    },
+    "zh": {
+      "contribution": "Lean 对每个至少为三的维数陈述完整的双向等价，并保留基尼均值对相等参数及不等参数的两种公式。",
+      "credit": "Richárd Grünwald 和 Zsolt Páles 在 arXiv:2408.07658v1（2024）提出猜想 1。TrureTuring 随后形式化了闭区间 [1,3] 上参数各自不等的三元反例。基尼均值在正元组上的连续性把否证传递到原文的开区间。",
+      "motivation": "猜想 1 试图用一个参数和不等式及两项固定端点元组的检验，判定有界正区间上的逐点比较。定理 2 给出的二元判据使用一项端点元组检验。",
+      "statement": "设 $n\\ge 3$ 为整数，$I=(a,b)$，且 $0<a<b<\\infty$。令 $u=(a,\\ldots,a,b)$、$v=(a,b,\\ldots,b)$，两者各有 $n$ 个分量。对每组 $r,s,p,q\\in\\mathbb{R}$ 及每个这样的 $n$ 和 $I$，下列等价关系是否成立？\n\n$$\n\\Bigl[\\forall x\\in I^n,\\ G_{r,s}^{[n]}(x)\\le G_{p,q}^{[n]}(x)\\Bigr]\n\\quad\\Longleftrightarrow\\quad\n\\begin{cases}\nr+s\\le p+q,\\\\\nG_{r,s}^{[n]}(u)\\le G_{p,q}^{[n]}(u),\\\\\nG_{r,s}^{[n]}(v)\\le G_{p,q}^{[n]}(v).\n\\end{cases}\n$$",
+      "title": "Grünwald 与 Páles 关于有界正区间上基尼均值比较的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-053926-3B3D-GrunwaldPalesGiniMeanEndpointComparison",
+  "review_scope": {
+    "boundary_cases": "The dimension starts at three. Either parameter pair may be diagonal. The endpoint tuples are checked at positive inputs, and the closure of the open product is the closed product because a<b.",
+    "correspondence": {
+      "conclusion": "The comparison on every tuple of the open product holds if and only if the parameter sum inequality and both proposed endpoint comparisons hold.",
+      "correspondence": "Unfolding Γₙ(I) gives the left predicate. Extensional equality of the sets of pairs gives the pointwise iff with the three simultaneous conditions. The two formulas and every binder agree with the preprint and with the frozen Lean source.",
+      "definitions": "Fin n supplies the n coordinates. The mean uses the quotient of power sums to the reciprocal parameter difference for distinct parameters and the exponential of the weighted log average for equal parameters. The two tests use a single upper and a single lower endpoint, respectively.",
+      "hypotheses": "The statement ranges over n≥3, finite real endpoints with 0<a<b, and four arbitrary real parameters. Open tuple membership and strict lower bound imply positivity, as do both endpoint definitions.",
+      "reviewer": "site-review-iQuqeoa4MHJtlWu3Qo9n7bNN3Nuwv0spGGqIwrMMaSY",
+      "scope": "Conjecture 1 is precisely the bounded positive endpoint criterion. Theorem 2 handles two variables and Theorem 7 uses normalized tuples with constrained stationary conditions. Conjecture 2 concerns zero quotient infimum and a stationary test, a separate proposition.",
+      "source_statement": "Comparison of Gini means with fixed number of variables, arXiv:2408.07658v1, §4 Conjecture 1 on printed and PDF p. 10. The Gini formula and interval convention are in §1 on p. 1. Section 2 defines Γₙ(I) on p. 2."
+    },
+    "dependencies": "The definition uses Mathlib real powers, logarithms, exponentials and finite sums. The later disproof specializes to distinct parameters and uses positive-coordinate continuity to apply TrureTuring’s fixed result at 837f9c718ae0607cf45876459311ba4677717d22.",
+    "domains": "All parameters and both finite endpoints are real. A nonempty bounded open interval with positive infimum is (a,b). Finite real functions indexed by Fin n encode the tuples of that interval.",
+    "nonvacuity": "The dimensions and endpoints can be instantiated by n=3 and (a,b)=(1,3). The open product contains the constant tuple at 2. Each endpoint test evaluates an n-tuple of positive numbers, and identical parameter pairs satisfy the three tests.",
+    "preparer": "site-publication-563470f00e143785c11f23afc4887d79d4b34a63",
+    "reviewer": "site-review-iQuqeoa4MHJtlWu3Qo9n7bNN3Nuwv0spGGqIwrMMaSY",
+    "source_sha256": "6fe8109537accb03a07f2f661cf9a30c05bd3d97f09c6ae1398a5caf3abc7915",
+    "target_digest": "16a86357ca47b293bafa2ff93ea54952e640f52d1865c963b5409e72accc0085"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richárd Grünwald",
+      "Zsolt Páles"
+    ],
+    "locator": "arXiv:2408.07658v1, §4, Conjecture 1, p. 10. The definition and open-interval convention are in §1, p. 1.",
+    "path": "README.md",
+    "prior_credit": "Grünwald and Páles posed the equivalence in the 2024 preprint. The TrureTuring project formalized a counterexample to sufficiency with three variables and distinct parameters on [1,3]. Continuity extends an inequality on (1,3) to [1,3], so the same counterexample refutes the conjectured equivalence for the paper's open interval convention.",
+    "revision": "563470f00e143785c11f23afc4887d79d4b34a63",
+    "sha256": "6fe8109537accb03a07f2f661cf9a30c05bd3d97f09c6ae1398a5caf3abc7915"
+  },
+  "source_digest": "6fe8109537accb03a07f2f661cf9a30c05bd3d97f09c6ae1398a5caf3abc7915",
+  "sources": {
+    "README.md": {
+      "sha256": "6fe8109537accb03a07f2f661cf9a30c05bd3d97f09c6ae1398a5caf3abc7915"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Continuity\n\nopen scoped BigOperators\n\nnoncomputable def boundedGiniMean {n : ℕ} (r s : ℝ) (x : Fin n → ℝ) : ℝ :=\n  if r = s then\n    Real.exp ((∑ i, x i ^ r * Real.log (x i)) / (∑ i, x i ^ r))\n  else\n    ((∑ i, x i ^ r) / (∑ i, x i ^ s)) ^ (1 / (r - s))\n\ndef boundedGiniOneUpper (n : ℕ) (a b : ℝ) : Fin n → ℝ :=\n  fun i => if (i : ℕ) + 1 = n then b else a\n\ndef boundedGiniOneLower (n : ℕ) (a b : ℝ) : Fin n → ℝ :=\n  fun i => if (i : ℕ) = 0 then a else b\n\n/-- Grünwald and Páles, arXiv:2408.07658v1, Conjecture 1, with the open intervals of §1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (_ : 3 ≤ n) (a b : ℝ) (_ : 0 < a) (_ : a < b) (r s p q : ℝ),\n    (∀ x : Fin n → ℝ, (∀ i, x i ∈ Set.Ioo a b) →\n      boundedGiniMean r s x ≤ boundedGiniMean p q x) ↔\n    (r + s ≤ p + q ∧\n      boundedGiniMean r s (boundedGiniOneUpper n a b) ≤\n        boundedGiniMean p q (boundedGiniOneUpper n a b) ∧\n      boundedGiniMean r s (boundedGiniOneLower n a b) ≤\n        boundedGiniMean p q (boundedGiniOneLower n a b))\n",
+    "state": "preparing",
+    "target_digest": "16a86357ca47b293bafa2ff93ea54952e640f52d1865c963b5409e72accc0085"
+  },
+  "target_id": "proposition"
+}
